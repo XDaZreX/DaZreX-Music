@@ -1,0 +1,4 @@
+discord.py[voice]==2.7.1
+aiohttp
+yt-dlp[default]
+Pillow
