@@ -7,7 +7,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![discord.py](https://img.shields.io/badge/discord.py-2.7.1-5865F2?logo=discord&logoColor=white)
 ![yt-dlp](https://img.shields.io/badge/yt--dlp-powered-FF0000?logo=youtube&logoColor=white)
-![Platform](https://img.shields.io/badge/Windows%20%7C%20Linux%20%7C%20Termux-lightgrey)
+![Platform](https://img.shields.io/badge/Windows%20%7C%20Linux%20%7C%20Android-lightgrey)
 
 YouTube • YouTube Music • Spotify • SoundCloud
 
@@ -64,107 +64,10 @@ YouTube • YouTube Music • Spotify • SoundCloud
 
 **Только для владельца бота:** `debug [строк]` (лог в Discord), `update` (обновить yt-dlp и перезапуститься), `restart`, `sync` (обновить слэш-команды).
 
-## 🚀 Установка
-
-### Что нужно заранее
-
-1. Приложение в [Discord Developer Portal](https://discord.com/developers/applications): создай бота и скопируй токен
-2. На странице бота включи **Message Content Intent**
-3. Пригласи бота на сервер с правами: видеть каналы, писать сообщения, встраивать ссылки, подключаться и говорить в голосовом канале, использовать слэш-команды
-
-### Windows
-
-1. Поставь [Python 3.10+](https://www.python.org/downloads/) (галочка *Add to PATH*)
-2. Поставь [ffmpeg](https://ffmpeg.org/download.html): добавь в PATH или положи `ffmpeg.exe` рядом с `main.py`
-3. Для YouTube желательно поставить [Node.js](https://nodejs.org/) или Deno, иначе часть видео может не открыться
-4. Создай файл `token.txt` рядом с `main.py` и вставь в него токен бота
-5. Запусти `start.bat`. Он сам поставит зависимости и запустит бота
-
-### Linux
-
-```bash
-sudo apt install python3 python3-venv ffmpeg libopus0
-python3 -m venv venv
-source venv/bin/activate
-pip install -U -r requirements.txt
-echo "ТВОЙ_ТОКЕН" > token.txt
-python main.py
-```
-
-Токен можно передать и переменной окружения `DISCORD_TOKEN`.
-
-### Android (Termux)
-
-Бот работает прямо на телефоне, внутри Debian через proot. С root-доступом скрипт ещё отключает ограничения Android на фоновые процессы.
-
-1. Поставь Termux и Termux:Boot из F-Droid
-2. Положи папку проекта в корень памяти телефона под именем `DaZreXPlay`
-3. Положи туда же `token.txt` с токеном
-4. В Termux выполни:
-
-```bash
-termux-setup-storage
-bash /sdcard/DaZreXPlay/setup.sh
-```
-
-Установка долгая, это нормально. Дальше управление командой `dazrex`:
-
-| Команда | Что делает |
-|---|---|
-| `dazrex start` | запустить бота |
-| `dazrex stop` | остановить |
-| `dazrex restart` | перезапустить |
-| `dazrex log` | смотреть лог |
-| `dazrex attach` | консоль (выйти: Ctrl+B, потом D) |
-| `dazrex update` | обновить библиотеки |
-
-Бот сам поднимается после перезагрузки телефона (через Termux:Boot).
-
-## 🎧 Spotify
-
-Ссылки Spotify работают, если задать ключи. Для обычных названий и YouTube они не нужны.
-
-1. Создай приложение на [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard) (тип API: Web API)
-2. Создай файл `spotify.json` рядом с `main.py`:
-
-```json
-{
-  "id": "твой Client ID",
-  "secret": "твой Client secret"
-}
-```
-
-Можно вместо файла задать переменные `SPOTIFY_CLIENT_ID` и `SPOTIFY_CLIENT_SECRET`.
-
-> Плейлисты, которые Spotify делает сам (Top 50, Daily Mix, «Для тебя»), он не отдаёт. Обычные плейлисты пользователей, альбомы и треки работают.
-
-## 🍪 Если YouTube просит войти
-
-Положи экспорт cookies в формате Netscape рядом с `main.py` под именем `cookies.txt`. Лучше брать их с отдельного аккаунта.
-
-## 📁 Структура
-
-```
-DaZreXPlay/
-├── main.py            # весь бот
-├── requirements.txt   # зависимости
-├── start.bat          # запуск на Windows
-├── setup.sh           # установка на Termux
-├── icons/             # иконки кнопок панели
-├── token.txt          # токен бота (не коммитить!)
-├── spotify.json       # ключи Spotify (не коммитить!)
-├── dazrex_config.json # префиксы, избранное, статистика (создаётся сам)
-└── dazrex_state.json  # состояние для продолжения после перезапуска
-```
-
-## ⚠️ Безопасность
-
-Файлы `token.txt`, `spotify.json` и `cookies.txt` нельзя выкладывать в репозиторий, они закрыты в `.gitignore`. Если токен когда-то попал в публичный доступ, сбрось его в Developer Portal.
-
 ## 🛠 Стек
 
 [discord.py](https://github.com/Rapptz/discord.py) • [yt-dlp](https://github.com/yt-dlp/yt-dlp) • [FFmpeg](https://ffmpeg.org/) • [Pillow](https://python-pillow.org/) • [aiohttp](https://github.com/aio-libs/aiohttp)
 
-## 🌐 Ссылки
+## 🌐 Автор
 
-Сайт автора: [dazrex.pages.dev](https://dazrex.pages.dev)
+Сайт: [dazrex.pages.dev](https://dazrex.pages.dev)
